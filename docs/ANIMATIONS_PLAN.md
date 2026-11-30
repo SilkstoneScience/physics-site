@@ -94,7 +94,7 @@ lines, smooth camera moves and one caption at a time. Each one loops.
 Theme A (batch 1)
 - [x] Powers of ten zoom: `powers-of-ten.html` (Skills: orders of magnitude)
 - [x] A.1 Motion graphs drawn live: `motion-graphs.html`
-- [x] A.5 Space–time diagrams (HL): `spacetime.html`
+- [x] A.5 Space–time diagrams (HL): `spacetime.html` (30 November 2026, teacher's request: a light-flash step showing why the x′ axis tilts: flashes from ct′ = 1 m to mirrors 1.0 m ahead and behind return together at ct′ = 3 m, so both reflections are at ct′ = 2 m; the line through them has gradient 0.60, parallel to x′; for the ground they are at ct = 1.75 m and 3.25 m)
 - [x] A.2 What exactly is friction? `friction.html` (teacher's request, 16 November 2026)
 - [x] A.2 Collisions, explosions and rockets: `momentum.html` (the rocket equation shown as "beyond the IB syllabus")
 - [x] A.3 A bungee jump (conservation of energy): `energy.html`
