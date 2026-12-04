@@ -8,7 +8,9 @@
    The molecules: a small 2D simulation (soft repulsion, attraction between molecules in the solid and liquid,
    none in the gas), run once when the page loads. A thermostat keeps each group's average kinetic energy
    proportional to the kelvin temperature, so the speeds are proportional to √T (from 253 K to 393 K only ×1.25).
-   The number of molecules melted or boiled is proportional to the energy supplied in that phase change. */
+   The number of molecules melted or boiled is proportional to the energy supplied in that phase change.
+   At 20 °C the heater is switched off while an inset shows evaporation from an open dish (its own small simulation,
+   below): only fast molecules near the surface escape, and the liquid left behind cools. */
 (() => {
   'use strict';
   const { D, C, clamp, smooth, lerp, fade } = Anim;
@@ -25,9 +27,12 @@
   const meltFrac = (Q) => clamp((Q - B1) / Q2, 0, 1), boilFrac = (Q) => clamp((Q - B3) / Q4, 0, 1);
 
   // ---------- timeline (scene seconds) → energy supplied; flat parts: the heater is off while you predict ----------
-  const T_ON = 15.0, T_ICE = 24.0, T_P1 = 30.0, T_MELT = 45.0, T_WAT = 57.6, T_P2 = 63.0, T_BOIL = 89.0, T_STM = 95.0;
-  const KEYS = [[0, 0], [T_ON, 0], [T_ICE, B1], [T_P1, B1], [T_MELT, B2], [T_WAT, B3], [T_P2, B3], [T_BOIL, B4], [T_STM, B5]];
-  const END_CARD = 95.4, DURATION = 108;
+  // At 20 °C the heater is switched off while an inset shows evaporation from an open dish (T_W20 → T_EV).
+  const QW20 = M * C_WAT * 20 / 1000;                                 // 84 kJ: water 0 → 20 °C
+  const T_ON = 15.0, T_ICE = 24.0, T_P1 = 30.0, T_MELT = 45.0, T_W20 = 50.6, T_EV = 78.6, T_WAT = 90.6, T_P2 = 96.0, T_BOIL = 122.0, T_STM = 128.0;
+  const KEYS = [[0, 0], [T_ON, 0], [T_ICE, B1], [T_P1, B1], [T_MELT, B2], [T_W20, B2 + QW20], [T_EV, B2 + QW20], [T_WAT, B3], [T_P2, B3], [T_BOIL, B4], [T_STM, B5]];
+  const END_CARD = 128.4, DURATION = 141;
+  const EV_IN = 55.6, EV_REL = 59.0, EV_OUT = 78.4;                    // the evaporation inset: in, dish released, out
   const Qat = (t) => {
     if (t <= KEYS[0][0]) return 0;
     for (let i = 1; i < KEYS.length; i++) {
@@ -37,7 +42,8 @@
     return B5;
   };
   const tOfQ = (Q, ta, tb, qa, qb) => ta + (tb - ta) * (Q - qa) / (qb - qa);
-  const heaterOn = (t) => (t > T_ON && t < T_ICE) || (t > T_P1 && t < T_WAT) || (t > T_P2 && t < T_STM);
+  const heaterOn = (t) => (t > T_ON && t < T_ICE) || (t > T_P1 && t < T_W20) || (t > T_EV && t < T_WAT) || (t > T_P2 && t < T_STM);
+  const predicting = (t) => (t >= T_ICE && t <= T_P1) || (t >= T_W20 && t < EV_IN) || (t >= T_WAT && t <= T_P2);
 
   // ---------- the molecules (lengths in molecule diameters σ, time in scene seconds) ----------
   const COLS = 9, ROWS = 4, N = COLS * ROWS, A_LAT = 1.06;
@@ -145,6 +151,86 @@
   const stateOf = (i, t) => (t >= SIM.tBoil[i] ? 2 : t >= SIM.tMelt[i] ? 1 : 0);
   const LIDMAX = Math.max(...SIM.LID);
 
+  // ---------- evaporation: a small part of an open dish of water at 20 °C ----------
+  // The same molecules and forces as the liquid in the box, repeating sideways (the dish is much wider than the
+  // view), with an open top. Until D_TH a thermostat holds the water at 293 K (and an invisible lid stops anything
+  // leaving); then the dish is left alone. Nothing is scripted: the molecules that escape are the ones that happen
+  // to be fast enough when they reach the surface, and they slow down as they climb away from their neighbours'
+  // attractions. With no thermostat, the average kinetic energy of the molecules left in the liquid falls.
+  // Gravity acts only near the liquid (it keeps the slab in the dish; a real escaping molecule hardly feels it).
+  const DC = 12, DR = 5, DN = DC * DR, D_ATT = 46, D_HG = 5.5, D_TH = 8, D_END = 30, D_TOP = 4.8, D_ESC = D_HG + 2;
+  const DW = DC * A_LAT, ktD = kT(293);
+  const tauOf = (t) => t - EV_REL + D_TH;                              // scene time → dish time
+  const DISH = (() => {
+    let sd = 3;
+    const r1 = () => { sd |= 0; sd = (sd + 0x6D2B79F5) | 0; let q = Math.imul(sd ^ (sd >>> 15), 1 | sd);
+      q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+    const ga = () => Math.sqrt(-2 * Math.log(r1() + 1e-12)) * Math.cos(2 * Math.PI * r1());
+    let sd2 = 99;                                                       // a second stream, only for the turning
+    const r2 = () => { sd2 |= 0; sd2 = (sd2 + 0x6D2B79F5) | 0; let q = Math.imul(sd2 ^ (sd2 >>> 15), 1 | sd2);
+      q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+    const g2 = () => Math.sqrt(-2 * Math.log(r2() + 1e-12)) * Math.cos(2 * Math.PI * r2());
+    const x = new Float64Array(DN), y = new Float64Array(DN), vx = new Float64Array(DN), vy = new Float64Array(DN);
+    const ax = new Float64Array(DN), ay = new Float64Array(DN), dia = new Float64Array(DN), ph = new Float64Array(DN), om = new Float64Array(DN);
+    for (let r = 0, i = 0; r < DR; r++) for (let c = 0; c < DC; c++, i++) {
+      x[i] = (c + 0.5) * A_LAT + (r % 2 ? A_LAT / 2 : 0); y[i] = 0.55 + r * A_LAT * 0.866; dia[i] = 1 + 0.08 * (r1() - 0.5);
+      vx[i] = Math.sqrt(ktD) * ga(); vy[i] = Math.sqrt(ktD) * ga(); ph[i] = r2() * 6.28;
+    }
+    let tau = 0;
+    const forces = () => {
+      ax.fill(0); ay.fill(0);
+      for (let i = 0; i < DN; i++) {
+        if (y[i] < 0.5) ay[i] += KW * (0.5 - y[i]);
+        if (y[i] < D_HG) ay[i] -= GRAV;
+        if (tau < D_TH && y[i] > D_HG) ay[i] -= KW * (y[i] - D_HG);
+        for (let j = i + 1; j < DN; j++) {
+          let dx = x[j] - x[i]; dx -= DW * Math.round(dx / DW);
+          const dy = y[j] - y[i], r2 = dx * dx + dy * dy, d = (dia[i] + dia[j]) / 2;
+          if (r2 > (d + 0.5) * (d + 0.5)) continue;
+          const r = Math.sqrt(r2) || 1e-9, f = r < d ? KR * (d - r) : -D_ATT * Math.sin(Math.PI * (r - d) / 0.5);
+          const fx = f * dx / r, fy = f * dy / r; ax[i] -= fx; ay[i] -= fy; ax[j] += fx; ay[j] += fy;
+        }
+      }
+    };
+    const T0 = tauOf(EV_IN) - 0.6, nS = Math.round((D_END - T0) / SAMPLE) + 1;
+    const PX = new Float32Array(nS * DN), PY = new Float32Array(nS * DN), PH = new Float32Array(nS * DN), KEL = new Float32Array(nS);
+    const tEsc = new Float64Array(DN).fill(Infinity), tLeave = new Float64Array(DN).fill(Infinity), keLeave = new Float64Array(DN);
+    const lastIn = new Float64Array(DN), keIn = new Float64Array(DN);
+    forces();
+    let k = 0;
+    for (let n = 1; k < nS; n++) {
+      tau = n * DT;
+      for (let i = 0; i < DN; i++) { vx[i] += 0.5 * ax[i] * DT; vy[i] += 0.5 * ay[i] * DT; x[i] += vx[i] * DT; y[i] += vy[i] * DT; x[i] = ((x[i] % DW) + DW) % DW; }
+      forces();
+      for (let i = 0; i < DN; i++) { vx[i] += 0.5 * ax[i] * DT; vy[i] += 0.5 * ay[i] * DT; }
+      if (tau < D_TH) {
+        let ke = 0; for (let i = 0; i < DN; i++) ke += 0.5 * (vx[i] * vx[i] + vy[i] * vy[i]);
+        const lam = clamp(Math.sqrt(1 + (DT / 0.08) * (DN * ktD / ke - 1)), 0.95, 1.05);
+        for (let i = 0; i < DN; i++) { vx[i] *= lam; vy[i] *= lam; }
+      }
+      for (let i = 0; i < DN; i++) {
+        const ke = 0.5 * (vx[i] * vx[i] + vy[i] * vy[i]);
+        if (y[i] < D_TOP) { lastIn[i] = tau; keIn[i] = ke; }
+        if (tEsc[i] === Infinity && y[i] > D_ESC) { tEsc[i] = tau; tLeave[i] = lastIn[i]; keLeave[i] = keIn[i]; }
+      }
+      for (let i = 0; i < DN; i++) {                                    // turning, as in the box's liquid
+        om[i] += (-3 * om[i]) * DT + Math.sqrt(2 * 3 * ktD / INERTIA * DT) * g2(); ph[i] += om[i] * DT;
+      }
+      if (tau >= T0 + k * SAMPLE - 1e-9) {
+        let ke = 0, c = 0;
+        for (let i = 0; i < DN; i++) { PX[k * DN + i] = x[i]; PY[k * DN + i] = y[i]; PH[k * DN + i] = ph[i]; if (y[i] < D_TOP) { ke += 0.5 * (vx[i] * vx[i] + vy[i] * vy[i]); c++; } }
+        KEL[k] = ke / c / ktD; k++;
+      }
+    }
+    // the average kinetic energy in the liquid, averaged over the last 3 s (one molecule's energy swaps
+    // back and forth between kinetic and potential, so the instantaneous value jitters)
+    const win = Math.round(3 / SAMPLE), KES = new Float32Array(nS);
+    for (let q = 0; q < nS; q++) { let s = 0, c = 0; for (let p = Math.max(0, q - win); p <= q; p++) { s += KEL[p]; c++; } KES[q] = s / c; }
+    return { PX, PY, PH, KEL, KES, nS, T0, tEsc, tLeave, keLeave };
+  })();
+  const dAt = (tau) => { const f = clamp((tau - DISH.T0) / SAMPLE, 0, DISH.nS - 1.001), k = Math.floor(f); return { k, u: f - k }; };
+  const KE_START = DISH.KES[dAt(D_TH).k];
+
   // ---------- captions ----------
   const CAPS = [
     [4.8, 9.8, '1.0 kg of ice at −20 °C (253 K), with a 2.0 kW heater below. No energy is lost to the surroundings.'],
@@ -155,15 +241,21 @@
     [30.0, 35.0, 'It stays at 0 °C. The energy breaks up the regular pattern instead of making the molecules move faster.'],
     [35.2, 40.0, 'Potential energy rises; kinetic energy doesn\'t. Q = mL = 1.0 × 3.34 × 10⁵ = 334 kJ (167 s).'],
     [40.2, 45.0, 'In the liquid, the molecules slide past each other but stay close together.'],
-    [45.2, 50.6, 'Now the water warms up: the molecules move faster, so the temperature rises again.'],
-    [50.8, 57.4, 'Q = mcΔT = 1.0 × 4200 × 100 = 420 kJ. The slope is half as steep as for ice: c is twice as big.'],
-    [57.8, 62.9, 'Predict: will boiling need more energy than melting, or less?'],
-    [63.1, 68.6, 'Far more. Q = mL = 1.0 × 2.26 × 10⁶ = 2260 kJ: almost 7 times the energy needed to melt the ice.'],
-    [68.8, 74.0, 'The molecules are pulled right apart, against their attractions. The temperature stays at 100 °C.'],
-    [74.2, 79.4, 'Steam molecules move no faster than those in the boiling water (same temperature): they are just far apart.'],
-    [79.6, 84.6, 'The steam pushes the lid up. Really, it takes up about 1600 times the volume of the boiling water.'],
-    [84.8, 89.6, 'Boiling takes 1130 s (almost 19 minutes) at 2.0 kW. Melting took 167 s.'],
-    [89.8, 95.2, 'Steam warms quickly: Q = mcΔT = 1.0 × 2000 × 20 = 40 kJ, to 120 °C (393 K).'],
+    [45.2, 50.4, 'Now the water warms up: the molecules move faster, so the temperature rises again.'],
+    [50.8, 55.4, 'Predict: the water is at 20 °C, far below its boiling point. Can any of it turn into a gas?'],
+    [55.8, 61.0, 'Yes. Zoom in on the surface of an open dish of water at 20 °C: its molecules have a range of speeds.'],
+    [61.2, 66.6, 'Now and then a fast molecule near the surface breaks free of its neighbours\' attractions: evaporation.'],
+    [66.8, 72.2, 'Only fast molecules can leave, so the average kinetic energy of those left falls: evaporation cools the liquid.'],
+    [72.4, 78.4, 'Evaporation: at any temperature, from the surface only. Boiling: only at the boiling point (which depends on pressure), all through the liquid.'],
+    [78.8, 84.6, 'Back to the box, which is closed, so nothing escapes. Warming the water from 0 °C to 100 °C needs Q = mcΔT = 4200 × 100 = 420 kJ.'],
+    [84.8, 90.4, 'This slope is half as steep as the one for ice, because water\'s specific heat capacity is twice as big.'],
+    [90.8, 95.9, 'Predict: will boiling need more energy than melting, or less?'],
+    [96.1, 101.6, 'Far more. Q = mL = 1.0 × 2.26 × 10⁶ = 2260 kJ: almost 7 times the energy needed to melt the ice.'],
+    [101.8, 107.0, 'The molecules are pulled right apart, against their attractions. The temperature stays at 100 °C.'],
+    [107.2, 112.4, 'Steam molecules move no faster than those in the boiling water (same temperature): they are just far apart.'],
+    [112.6, 117.6, 'The steam pushes the lid up. Really, it takes up about 1600 times the volume of the boiling water.'],
+    [117.8, 122.6, 'Boiling takes 1130 s (almost 19 minutes) at 2.0 kW. Melting took 167 s.'],
+    [122.8, 128.2, 'Steam warms quickly: Q = mcΔT = 1.0 × 2000 × 20 = 40 kJ, to 120 °C (393 K).'],
   ];
 
   // ---------- colours ----------
@@ -292,7 +384,7 @@
       rich(s, [['T', 'i'], [tkTxt, 'sans']], px0 + Math.max(w1 + fs * 2, (px1 - px0) * 0.32), py0 + fs * 0.8, fs + 3, a, C.light, 'left');
       const w2 = rich(s, [['Q', 'i'], [qTxt, 'sans']], px0, py0 + fs * 0.8 + lh * 1.1, fs + 3, a, HEAT, 'left');
       D.text(s, tmTxt, px0 + Math.max(w2 + fs * 2, (px1 - px0) * 0.32), py0 + fs * 0.8 + lh * 1.1, fs, 0.8 * a, D.sans(fs), C.muted, 'left');
-      D.text(s, heaterOn(t) ? 'heater on' : t < T_ON ? 'heater off' : 'heater off: predict!', px1, py0 + fs * 0.8, fs, (heaterOn(t) ? 0.8 : 0.6) * a, D.sans(fs, 600), heaterOn(t) ? HEAT : C.muted, 'right');
+      D.text(s, heaterOn(t) ? 'heater on' : predicting(t) ? 'heater off: predict!' : 'heater off', px1, py0 + fs * 0.8, fs, (heaterOn(t) ? 0.8 : 0.6) * a, D.sans(fs, 600), heaterOn(t) ? HEAT : C.muted, 'right');
     }
     // axes: °C on the left, K on the right (T / K = θ / °C + 273)
     const ticks = phone ? [-20, 0, 50, 100, 120] : [-20, 0, 20, 40, 60, 80, 100, 120];
@@ -382,6 +474,78 @@
     D.text(s, txt, cx, y, fs + (phone ? 0 : 1), a, D.sans(fs + (phone ? 0 : 1), 600), Q >= B1 && (mf < 1 && t > T_P1 || (bf > 0 && bf < 1)) ? PE : C.text);
   }
 
+  // ---------- the evaporation inset ----------
+  function drawDish(s, t) {
+    const a = fade(t, EV_IN, EV_OUT, 0.8, 0.8); if (a <= 0) return;
+    const { g } = s, { fs, phone } = L, tau = tauOf(t), { k, u } = dAt(tau);
+    const x0 = phone ? 6 : L.bx0 - 6, x1 = phone ? L.W - 6 : L.bx1 + 6;
+    const y0 = phone ? L.by0 : 8, y1 = phone ? L.capTop - 6 : L.floorY + fs * 2.9;
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = `rgba(8,12,30,${0.97 * a})`; g.beginPath(); g.roundRect(x0, y0, x1 - x0, y1 - y0, 10); g.fill();
+    g.strokeStyle = `rgba(${WALL},${0.5 * a})`; g.lineWidth = 1.2; g.stroke();
+    // heading, and how many have escaped so far
+    const pad = fs * 0.8, hy = y0 + fs * 1.3;
+    D.text(s, 'an open dish of water at 20 °C, zoomed in', x0 + pad, hy, fs + 1, a, D.sans(fs + 1, 600), C.text, 'left');
+    let nEsc = 0; for (let i = 0; i < DN; i++) if (tau >= DISH.tEsc[i]) nEsc++;
+    D.text(s, `escaped: ${nEsc}`, x1 - pad, hy + (phone ? fs * 1.4 : 0), fs, 0.9 * a, D.sans(fs, 600), HEAT, 'right');
+    // the bar: average kinetic energy of the molecules still in the liquid (3 s average), against its value at the start
+    const barH = Math.max(6, fs * 0.75), by = y1 - pad - barH, bx0 = x0 + pad, bx1 = x1 - pad;
+    const ke = lerp(DISH.KES[k], DISH.KES[k + 1], u) / KE_START, fullW = (bx1 - bx0) / 1.15;
+    D.text(s, 'average kinetic energy of the molecules left in the liquid', bx0, by - fs * 0.75, fs - 1, 0.85 * a, D.sans(fs - 1), C.muted, 'left');
+    g.fillStyle = `rgba(255,255,255,${0.06 * a})`; g.fillRect(bx0, by, bx1 - bx0, barH);
+    g.fillStyle = `rgba(${KE},${0.9 * a})`; g.shadowColor = `rgba(${KE},${0.7 * a})`; g.shadowBlur = 8; g.fillRect(bx0, by, fullW * ke, barH); g.shadowBlur = 0;
+    D.line(s, bx0 + fullW, by - barH * 0.6, bx0 + fullW, by + barH * 1.6, C.light, 0.8 * a, 1.4);
+    D.text(s, 'at the start', bx0 + fullW + 4, by + barH * 0.5, fs - 2, 0.75 * a, D.sans(fs - 2), C.muted, 'left');
+    // the view of the molecules: the dish repeats sideways, so molecules leaving one side come back at the other
+    const vTop = hy + fs * (phone ? 2.4 : 1.4), vBot = by - fs * 2.1, VH = 11.5;
+    const sc = Math.min((x1 - x0 - 2 * pad) / DW, (vBot - vTop) / VH), left = (x0 + x1) / 2 - DW * sc / 2;
+    const X = (xx) => left + xx * sc, Y = (yy) => vBot - yy * sc;
+    g.save(); g.beginPath(); g.rect(left, vTop, DW * sc, vBot - vTop + 2); g.clip();
+    // the bottom of the dish
+    g.fillStyle = `rgba(${WALL},${0.25 * a})`; g.fillRect(left, vBot, DW * sc, 3);
+    const P = [];
+    for (let i = 0; i < DN; i++) {
+      const xa = DISH.PX[k * DN + i], xb = DISH.PX[(k + 1) * DN + i];
+      P.push([Math.abs(xb - xa) > DW / 2 ? xb : lerp(xa, xb, u), lerp(DISH.PY[k * DN + i], DISH.PY[(k + 1) * DN + i], u), lerp(DISH.PH[k * DN + i], DISH.PH[(k + 1) * DN + i], u)]);
+    }
+    // attractions between close neighbours
+    g.lineCap = 'round';
+    for (let i = 0; i < DN; i++) for (let j = i + 1; j < DN; j++) {
+      let dx = P[j][0] - P[i][0]; const wrap = DW * Math.round(dx / DW); dx -= wrap;
+      const r = Math.hypot(dx, P[j][1] - P[i][1]);
+      if (r < 1.16) for (const sh of [0, -DW, DW]) D.line(s, X(P[i][0] + sh), Y(P[i][1]), X(P[i][0] + dx + sh), Y(P[j][1]), PE, 0.3 * a * smooth((1.16 - r) / 0.1), Math.max(1, sc * 0.07));
+    }
+    // short trails (0.12 s), then the molecules; escaping ones get a warm ring
+    for (let i = 0; i < DN; i++) {
+      const pts = [];
+      for (let b = 6; b >= 1; b--) { const kk = Math.max(0, k - b); pts.push([DISH.PX[kk * DN + i], DISH.PY[kk * DN + i]]); }
+      pts.push([P[i][0], P[i][1]]);
+      for (let q = pts.length - 2; q >= 0; q--) if (Math.abs(pts[q][0] - pts[q + 1][0]) > DW / 2) { pts.splice(0, q + 1); break; }
+      for (const sh of [0, -DW, DW]) D.glowLine(s, pts.map(([px, py]) => [X(px + sh), Y(py)]), KE, 0.2 * a, Math.max(0.8, sc * 0.07));
+    }
+    const ball = (bx, bY, r, rgb, hi) => {
+      const gr = g.createRadialGradient(bx - r * 0.35, bY - r * 0.35, r * 0.1, bx, bY, r);
+      gr.addColorStop(0, `rgba(${hi},${a})`); gr.addColorStop(1, `rgba(${rgb},${a})`);
+      g.fillStyle = gr; g.beginPath(); g.arc(bx, bY, r, 0, 7); g.fill();
+    };
+    const labels = [];
+    for (let i = 0; i < DN; i++) for (const sh of [0, -DW, DW]) {
+      const cx = X(P[i][0] + sh), cy = Y(P[i][1]);
+      if (cx < left - sc || cx > left + DW * sc + sc) continue;
+      const hl = fade(tau, DISH.tLeave[i] - 0.9, DISH.tEsc[i] + 1.6, 0.4, 0.6);
+      if (hl > 0) D.glowDot(s, cx, cy, sc * 0.95, HEAT, 0.75 * hl * a);
+      ball(cx, cy, sc * 0.42, '40,95,190', '170,215,255');
+      for (const sgn of [-1, 1]) { const b = P[i][2] + sgn * 0.912; ball(cx + Math.cos(b) * sc * 0.4, cy - Math.sin(b) * sc * 0.4, sc * 0.2, '150,160,190', H_RGB); }
+      if (hl > 0 && sh === 0 && !labels.some(([lx, ly]) => Math.abs(lx - cx) < fs * 6 && Math.abs(ly - cy) < fs * 1.6)) {
+        labels.push([cx, cy]);                                           // one label where two leave together
+        D.text(s, 'escaping', cx + sc * 0.8, cy - sc * 0.6, fs - 1, hl * a, D.sans(fs - 1, 600), HEAT, cx > left + DW * sc * 0.7 ? 'right' : 'left');
+      }
+    }
+    g.restore();
+    D.text(s, 'liquid', left + 4, Y(1.2), fs - 1, 0.7 * a, D.sans(fs - 1), C.muted, 'left');
+    D.text(s, 'air above (open)', left + 4, Y(VH - 0.8), fs - 1, 0.7 * a, D.sans(fs - 1), C.muted, 'left');
+  }
+
   function endCard(s, t) {
     const a = fade(t, END_CARD, DURATION - 0.6, 0.9, 0.8); if (a <= 0) return;
     const { g } = s, { W, H, phone } = L;
@@ -419,12 +583,12 @@
 
   Anim.register('heating', {
     duration: DURATION,
-    poster: 66,
+    poster: 99,
     // score: warm and rising (F major, a triangle pad, a soft shimmer)
     music: { chords: [[53, 57, 60, 64], [50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64]], bar: 8, pad: 'triangle', cutoff: 900, drone: 0.09, shimmer: 0.3, volume: 0.39 },
     resize: layout,
     // for checking the numbers (not used by the player)
-    info: { Q1, Q2, Q3, Q4, Q5, B5, theta, kinetic, potential, Qat, SIM, CAPS, LIDMAX, WB, LID0, kT, pos, at, stateOf },
+    info: { Q1, Q2, Q3, Q4, Q5, B5, theta, kinetic, potential, Qat, SIM, CAPS, LIDMAX, WB, LID0, kT, pos, at, stateOf, DISH, KE_START, tauOf, D_TH },
     frame(s, t) {
       if (!L || L.W !== s.W || L.H !== s.H) layout(s);
       const Q = Qat(t);
@@ -433,6 +597,7 @@
       drawKey(s, t, box);
       boxLabels(s, t, Q, box);
       drawGraph(s, t, Q, smooth((t - 4.6) / 0.9) * (1 - smooth((t - END_CARD) / 0.8)));
+      drawDish(s, t);
       D.captions(s, t, CAPS);
       if (t < 4.6) { s.g.fillStyle = `rgba(4,6,13,${0.8 * fade(t, 0, 4.4, 0.1, 0.8)})`; s.g.fillRect(0, 0, s.W, s.H); }
       D.title(s, t, 0.4, 4.4, 'Heating ice to steam', 'What do the particles do?');

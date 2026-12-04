@@ -102,7 +102,7 @@ Theme A (batch 1)
 - [x] A.4 The rolling race (HL): `rolling-race.html`. Another A.4 idea for later: a diver or skater changing their moment of inertia.
 
 Theme B (agreed 16 November 2026)
-- [x] B.1 Heating ice to steam (particles, heating curve to scale, internal energy): `heating-curve.html`
+- [x] B.1 Heating ice to steam (particles, heating curve to scale, internal energy; evaporation close-up from an open dish added December 2026, its own small simulation, nothing scripted): `heating-curve.html`
 - [x] B.3 Where gas pressure comes from (2D simulation; pressure measured from the momentum at the walls): `gas-pressure.html`
 - [x] B.5 Inside a wire (free electrons, drift, resistance, why the lamp lights at once): `inside-a-wire.html`
 - [x] B.4 The first law and heat engines (HL): `heat-engine.html` (teacher's request, 16 November 2026: "an entropy and
