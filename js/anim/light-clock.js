@@ -7,7 +7,8 @@
      Pythagoras: (cΔt)² = (cΔt′)² + (Δx)²: 25 = 16 + 9. Interval: 4.0² − 0² = 5.0² − 3.0² = 16 m².
      Newton (Galilean): the light keeps the room's sideways speed and goes up at c, so the tick takes the same time;
        it returns 0.60 × 4.0 = 2.4 m along, and along the zigzag its speed would be √(c² + v²) = √1.36 c = 1.17c.
-     Lengths at right angles to the motion are unchanged, so the mirrors are 2.0 m apart in S as well.
+     Lengths at right angles to the motion are unchanged, so the mirrors are 2.0 m apart in S as well; along the motion
+       the room (1.4 m wide in S′) is drawn length-contracted in S, 1.4 ÷ 1.25 = 1.12 m (independent review, December 2026).
    Unfolding: reflecting the zigzag's second half in the top mirror (the line y = 2.0 m) maps (3.0, 0) to (3.0, 4.0),
    so the light's path becomes the straight line from (0, 0) to (3.0, 4.0): sides 3.0, 4.0 and 5.0 m.
    On screen light moves 1.25 m of the picture each second (c), so a tick lasts 3.2 s for Dobson and 4.0 s for Nosbod:
@@ -36,26 +37,26 @@
   const TXT = [
     `Dobson has a light clock: a flash of light bounces between two mirrors 2.0${NB}m apart. One tick is up to the top mirror and back down.`,
     `Dobson moves with the clock (his frame is S′). For him the light goes straight up and straight down: 4.0${NB}m each tick, so cΔt′${NB}=${NB}4.0${NB}m.`,
-    `The flash leaves the bottom mirror and comes back to the same place: in S′ the two events are at the same place, Δx′${NB}=${NB}0. So Δt′ is the proper time (Δt₀ in the data booklet).`,
-    `Now the same clock seen by Nosbod, standing on the ground (frame S). Dobson's room moves to the right at v${NB}=${NB}0.60c.`,
-    `The mirrors are still 2.0${NB}m apart: lengths at right angles to the motion don't change.`,
+    `The flash leaves the bottom mirror and comes back to it: in S′ the two events happen at the same place, Δx′${NB}=${NB}0. So Δt′ is the proper time (Δt₀ in the data booklet).`,
+    `Now the same clock in Nosbod’s frame (S): he stands on the ground, and Dobson’s room moves to the right at v${NB}=${NB}0.60c.`,
+    `The mirrors are still 2.0${NB}m apart: lengths at right angles to the motion don’t change. (Along the motion the room is shorter: length contraction.)`,
     'The mirrors move while the light travels, so for Nosbod the light follows a zigzag: a longer path.',
     `And in S the flash leaves from one place and comes back at another: the two events are Δx${NB}=${NB}vΔt apart.`,
     'Predict: the light’s path is longer for Nosbod. Does a tick take longer for him too?',
-    'Newton would say no. The light would be like a ball thrown straight up in a moving train: it keeps the train’s sideways speed, and a tick takes the same time.',
-    `But then, along the longer zigzag, the light would travel at √(c²${NB}+${NB}v²)${NB}=${NB}1.17c, faster than light.`,
-    'Einstein’s second postulate: light travels at c for every observer. So on the longer path the light takes longer, and the tick lasts longer.',
-    `While the light travels 5.0${NB}m, the room moves 0.60${NB}×${NB}5.0${NB}=${NB}3.0${NB}m. Check: each half of the zigzag is √(2.0²${NB}+${NB}1.5²)${NB}=${NB}2.5${NB}m.`,
+    'Newton (Galilean relativity) would say no. The light would be like a ball thrown straight up in a moving train: it keeps the train’s sideways speed, and a tick takes the same time.',
+    `But then, along the longer zigzag, the light would travel at √(c²${NB}+${NB}v²)${NB}=${NB}1.17c, not at c.`,
+    'Einstein’s second postulate: light travels at c for every inertial observer. So on the longer path the light takes longer, and the tick lasts longer.',
+    `The numbers that fit: while the light travels 5.0${NB}m, the room moves 0.60${NB}×${NB}5.0${NB}=${NB}3.0${NB}m. Check: each half of the zigzag is √(2.0²${NB}+${NB}1.5²)${NB}=${NB}2.5${NB}m.`,
     `So for Nosbod cΔt${NB}=${NB}5.0${NB}m each tick, but for Dobson cΔt′${NB}=${NB}4.0${NB}m. Nosbod measures the longer time.`,
-    'Now unfold the zigzag: reflect its second half in the top mirror. The light’s path becomes one straight line.',
+    'Now unfold the zigzag: flip its second half up over the line of the top mirror. The light’s path becomes one straight line.',
     `This makes a right-angled triangle. Its vertical side is two mirror gaps, 4.0${NB}m: the light’s path for Dobson, cΔt′.`,
     `Its base is Δx${NB}=${NB}3.0${NB}m, how far the clock moves in S. Its long side is the light’s path for Nosbod, cΔt${NB}=${NB}5.0${NB}m.`,
     `Pythagoras: (cΔt)²${NB}=${NB}(cΔt′)²${NB}+${NB}(Δx)². Check: 5.0²${NB}=${NB}4.0²${NB}+${NB}3.0², since 25${NB}=${NB}16${NB}+${NB}9.`,
     `Rearrange: (cΔt′)²${NB}=${NB}(cΔt)²${NB}−${NB}(Δx)².`,
     `In Dobson’s frame the flash leaves and returns at the same place, so Δx′${NB}=${NB}0. Subtracting (Δx′)² changes nothing, so…`,
     `(cΔt′)²${NB}−${NB}(Δx′)²${NB}=${NB}(cΔt)²${NB}−${NB}(Δx)². Both sides are 16${NB}m². This is the space–time interval.`,
-    'Dobson and Nosbod disagree about the time between the two events and the distance between them, but they agree on the interval: it is invariant.',
-    `And Δt${NB}÷${NB}Δt′${NB}=${NB}5.0${NB}÷${NB}4.0${NB}=${NB}1.25, which is γ at 0.60c. The moving clock runs slow: Δt${NB}=${NB}γΔt′, time dilation.`,
+    'Dobson and Nosbod disagree about the time and the distance between the two events, but they agree on the interval. This is true for any two events: the interval is invariant.',
+    `And Δt${NB}÷${NB}Δt′${NB}=${NB}5.0${NB}÷${NB}4.0${NB}=${NB}1.25, which is γ at 0.60c. The moving clock runs slow: Δt${NB}=${NB}γΔt′ (Δt${NB}=${NB}γΔt₀ in the data booklet), time dilation.`,
   ];
   const T0 = 4.4, GAP = 0.2, RATE = 15;
   const CAPS = []; {
@@ -101,52 +102,54 @@
   const P = (p) => [X(p[0]), Y(p[1])];
 
   // ---------- drawing ----------
+  // k: the x-scale of everything in Dobson's room. 1 in his own frame; 1/γ = 0.80 in Nosbod's frame, where the room
+  // moves at 0.60c and is length-contracted along the motion (heights are unchanged).
   // a stick figure, feet at (x, y), h metres tall
-  function person(s, x, y, h, rgb, a) {
+  function person(s, x, y, h, rgb, a, k = 1) {
     if (a <= 0) return;
     const { g } = s, r = 0.11 * h;
     g.globalCompositeOperation = 'source-over';
     g.strokeStyle = `rgba(${rgb},${a})`; g.lineWidth = Math.max(1.5, unit * 0.035); g.lineCap = 'round';
-    g.beginPath(); g.arc(X(x), Y(y + h - r), r * unit, 0, Math.PI * 2); g.stroke();
-    const neck = y + h - 2 * r, hip = y + 0.47 * h;
+    g.beginPath(); g.ellipse(X(x), Y(y + h - r), r * unit * k, r * unit, 0, 0, Math.PI * 2); g.stroke();
+    const neck = y + h - 2 * r, hip = y + 0.47 * h, w1 = 0.16 * h * k, w2 = 0.2 * h * k;
     g.beginPath();
     g.moveTo(X(x), Y(neck)); g.lineTo(X(x), Y(hip));
-    g.moveTo(X(x - 0.16 * h), Y(y)); g.lineTo(X(x), Y(hip)); g.lineTo(X(x + 0.16 * h), Y(y));
-    g.moveTo(X(x - 0.2 * h), Y(neck - 0.3 * h)); g.lineTo(X(x), Y(neck - 0.08 * h)); g.lineTo(X(x + 0.2 * h), Y(neck - 0.3 * h));
+    g.moveTo(X(x - w1), Y(y)); g.lineTo(X(x), Y(hip)); g.lineTo(X(x + w1), Y(y));
+    g.moveTo(X(x - w2), Y(neck - 0.3 * h)); g.lineTo(X(x), Y(neck - 0.08 * h)); g.lineTo(X(x + w2), Y(neck - 0.3 * h));
     g.stroke();
   }
   // a mirror: a bright bar with short hatching on its back (up = the hatching is above it)
-  function mirror(s, x, y, a, up) {
+  function mirror(s, x, y, a, up, k = 1) {
     if (a <= 0) return;
-    const { g } = s, w = 0.36;
+    const { g } = s, w = 0.36 * k;
     D.line(s, X(x - w), Y(y), X(x + w), Y(y), MIRROR, 0.95 * a, Math.max(2.5, unit * 0.06));
     g.strokeStyle = `rgba(${MIRROR},${0.5 * a})`; g.lineWidth = 1;
     g.beginPath();
-    for (let k = -w; k <= w + 1e-9; k += 0.12) { g.moveTo(X(x + k), Y(y)); g.lineTo(X(x + k - 0.07), Y(y + (up ? 0.1 : -0.1))); }
+    for (let j = -w; j <= w + 1e-9; j += 0.12 * k) { g.moveTo(X(x + j), Y(y)); g.lineTo(X(x + j - 0.07 * k), Y(y + (up ? 0.1 : -0.1))); }
     g.stroke();
   }
   // Dobson's room: mirrors at y = 0 and y = L, Dobson standing beside the light, wheels on the ground
-  function room(s, cx, a, withDobson = true, wheels = true) {
+  function room(s, cx, a, withDobson = true, wheels = true, k = 1) {
     if (a <= 0) return;
     const { g } = s;
     g.globalCompositeOperation = 'source-over';
     g.strokeStyle = `rgba(${P_COL},${0.85 * a})`; g.lineWidth = 1.8;
     g.fillStyle = `rgba(255,170,85,${0.05 * a})`;
-    g.beginPath(); g.rect(X(cx - 0.7), Y(2.15), 1.4 * unit, 2.3 * unit); g.fill(); g.stroke();
-    mirror(s, cx, L, a, true); mirror(s, cx, 0, a, false);
+    g.beginPath(); g.rect(X(cx - 0.7 * k), Y(2.15), 1.4 * k * unit, 2.3 * unit); g.fill(); g.stroke();
+    mirror(s, cx, L, a, true, k); mirror(s, cx, 0, a, false, k);
     D.line(s, X(cx), Y(-0.15), X(cx), Y(-0.1), MIRROR, 0.6 * a, 2);
-    if (withDobson) person(s, cx + 0.44, -0.15, 1.5, P_COL, a);
+    if (withDobson) person(s, cx + 0.38 * k, -0.15, 1.5, P_COL, a, k);
     if (wheels) for (const dx of [-0.45, 0.45]) {
       g.strokeStyle = `rgba(${P_COL},${0.8 * a})`; g.lineWidth = 1.6;
-      g.beginPath(); g.arc(X(cx + dx), Y(-0.27), 0.11 * unit, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.ellipse(X(cx + dx * k), Y(-0.27), 0.11 * unit * k, 0.11 * unit, 0, 0, Math.PI * 2); g.stroke();
     }
   }
-  // a dashed outline where the room was at an event
-  function ghostRoom(s, cx, a, y0 = -0.15, y1 = 2.15) {
+  // a dashed outline where the room was at an event (in Nosbod's frame, so contracted)
+  function ghostRoom(s, cx, a, y0 = -0.15, y1 = 2.15, k = 1 / GAMMA) {
     if (a <= 0) return;
     const { g } = s;
     g.strokeStyle = `rgba(${P_COL},${0.4 * a})`; g.lineWidth = 1.2; g.setLineDash([5, 5]);
-    g.beginPath(); g.rect(X(cx - 0.7), Y(Math.max(y0, y1)), 1.4 * unit, Math.abs(y1 - y0) * unit); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.rect(X(cx - 0.7 * k), Y(Math.max(y0, y1)), 1.4 * k * unit, Math.abs(y1 - y0) * unit); g.stroke(); g.setLineDash([]);
   }
   function label(s, txt, x, y, a, rgb, align = 'center', size = fs, weight = 600, back = true) {
     if (a <= 0) return;
@@ -221,7 +224,7 @@
       ghostRoom(s, 0, pin); ghostRoom(s, DX, pin);
       if (flip > 0) {                                             // the mirror image of the second room
         ghostRoom(s, DX, pin * smooth(flip / 0.3), yF(-0.15), yF(2.15));
-        mirror(s, DX, yF(0), 0.6 * pin * smooth(flip / 0.3), cosF > 0 ? false : true);
+        mirror(s, DX, yF(0), 0.6 * pin * smooth(flip / 0.3), cosF <= 0, 1 / GAMMA);
       }
       const zA = pin * newtonDim * (0.55 + 0.45 * fold);
       D.glowLine(s, [P([0, 0]), P([DX / 2, L])], C.light, zA, 1.5);
@@ -235,11 +238,11 @@
       const ph = ((t - T_B) % LOOP + LOOP) % LOOP, sT = ph - 0.5;         // seconds since the flash left
       const fadeLoop = smooth(ph / 0.35) * (1 - smooth((ph - LOOP + 0.4) / 0.4));
       const ra = ra0 * fadeLoop, cx = VS * sT;
-      room(s, cx, ra);
+      room(s, cx, ra, true, true, 1 / GAMMA);
       D.arrow(s, X(cx - 0.35), Y(2.5), X(cx + 0.45), Y(2.5), V_COL, ra, '', { width: 2.2, head: 10 });
       label(s, 'v = 0.60c', X(cx + 0.55), Y(2.5), ra, V_COL, 'left', fs, 600, false);
       label(s, 'Dobson (S′)', X(cx), Y(2.95), ra * (1 - smooth((t - T_ZIG) / 0.8)), P_COL, 'center', fs, 600, false);
-      measure(s, cx + 0.95, 0, cx + 0.95, L, MIRROR, ra * fade(t, CA(4) - 0.2, CB(4) + 0.3, 0.6, 0.8), '2.0 m', cx + 1.1, 1.0, 'left');
+      measure(s, cx + 0.8, 0, cx + 0.8, L, MIRROR, ra * fade(t, CA(4) - 0.2, CB(4) + 0.3, 0.6, 0.8), '2.0 m', cx + 0.95, 1.0, 'left');
       // the real flash (hidden while Newton's idea is shown on its own)
       const realA = ra * (1 - fade(t, T_NEWT + 0.3, T_EIN + 0.4, 0.6, 0.6));
       const newtA = ra * fade(t, T_NEWT + 0.6, T_EIN + 4.2, 0.6, 1.2);
@@ -256,7 +259,8 @@
         const pts = path(u, tick).map(P);
         if (dash) { for (let k = 0; k < pts.length - 1; k++) D.line(s, pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], rgb, 0.8 * al, 1.6, [5, 5]); }
         else D.glowLine(s, pts, rgb, 0.85 * al, 1.5);
-        const last = pts[pts.length - 1], k = 1 - smooth((sT - tick) / 0.4);
+        // once back on the bottom mirror, the flash rides on with it and fades
+        const last = sT <= tick ? pts[pts.length - 1] : P([VS * sT, 0]), k = 1 - smooth((sT - tick) / 0.25);
         D.glowDot(s, last[0], last[1], 12, rgb, al * k);
       };
       draw(Math.sqrt(1 - BETA * BETA), TICK_B, C.light, realA, false);
@@ -285,7 +289,8 @@
     }
 
     // the two events, for Nosbod at different places
-    const ea = on * smooth((t - T_DX - 0.6) / 0.6);
+    // (dimmed while Newton's version is shown, so there is only one bright return point)
+    const ea = on * smooth((t - T_DX - 0.6) / 0.6) * newtonDim;
     if (ea > 0) {
       dot(s, [0, 0], EV, ea, 11); dot(s, [DX, 0], EV, ea, 11);
       const lab = 1 - smooth((t - T_UNF) / 0.8);
@@ -333,7 +338,7 @@
     { t: T_ZERO + 1.5, txt: 'Δx′ = 0, so', rgb: P_COL, small: true },
     { t: T_INT + 0.4, txt: '(cΔt′)² − (Δx′)² = (cΔt)² − (Δx)²', rgb: C.text, box: true },
     { t: T_INT + 3.0, txt: '16 m² = 16 m²', rgb: C.muted, small: true },
-    { t: T_GAM + 1.0, txt: 'Δt = γΔt′,  γ = 1.25', rgb: C.light },
+    { t: T_GAM + 1.0, txt: 'Δt = γΔt′ = γΔt₀,  γ = 1.25', rgb: C.light },
   ];
   function equations(s, t) {
     const on = fade(t, T_PYTH, END + 0.2, 0.6, 0.6);
@@ -356,7 +361,7 @@
         g.strokeStyle = `rgba(${BAD},${0.9 * a})`; g.lineWidth = 2;
         g.beginPath(); g.roundRect(cx - bw / 2, y - bh * 0.5, bw, bh, 6); g.stroke();
         const ls = Math.round(clamp(s.W / 70, 11, 15));
-        D.text(s, 'space–time interval', cx, y + bh * 0.5 + ls * 0.9, ls, a, D.sans(ls, 700), BAD);
+        D.text(s, 'space–time interval (Δs)²', cx, y + bh * 0.5 + ls * 0.9, ls, a, D.sans(ls, 700), BAD);
         D.text(s, e.txt, cx, y, size, a, D.serif(size, false), e.rgb);
         y += size * 3.1;
         continue;
@@ -402,11 +407,11 @@
         const e1 = '(cΔt′)² − (Δx′)² = (cΔt)² − (Δx)²', z1 = fit(e1, s1);
         D.text(s, e1, s.W / 2, s.H * 0.3, z1, ea, D.serif(z1, false));
         s.g.font = D.sans(s2);
-        D.text(s, D.wrap(s, 'The space–time interval is the same in every frame', s.W - 40), s.W / 2, s.H * 0.3 + z1 * 1.3, s2, ea * 0.85, D.sans(s2));
-        const e2 = 'Δt = γΔt′', z2 = fit(e2, s1);
+        D.text(s, D.wrap(s, 'The space–time interval is the same in every frame, for any two events', s.W - 40), s.W / 2, s.H * 0.3 + z1 * 1.3, s2, ea * 0.85, D.sans(s2));
+        const e2 = 'Δt = γΔt₀', z2 = fit(e2, s1);
         D.text(s, e2, s.W / 2, s.H * 0.3 + z1 * 3.0, z2, ea, D.serif(z2, false), C.light);
         s.g.font = D.sans(s2);
-        D.text(s, D.wrap(s, 'A moving clock runs slow. At 0.60c, γ = 1.25', s.W - 40), s.W / 2, s.H * 0.3 + z1 * 3.0 + z2 * 1.3, s2, ea * 0.85, D.sans(s2));
+        D.text(s, D.wrap(s, 'Here Δt₀ = Δt′, the proper time. At 0.60c, γ = 1.25', s.W - 40), s.W / 2, s.H * 0.3 + z1 * 3.0 + z2 * 1.3, s2, ea * 0.85, D.sans(s2));
       }
       D.title(s, t, 0.4, 3.8, 'The light clock', 'Why a moving clock runs slow, and the space–time interval (HL)');
       D.vignette(s, t, DURATION);
