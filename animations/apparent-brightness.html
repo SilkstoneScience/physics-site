@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IB Physics animation: apparent brightness and the inverse-square law · Mr Silkstone's Physics</title>
+  <meta name="description" content="An interactive animation for IB DP Physics B.1: drag a detector away from a star to see why apparent brightness falls as 1/d², work out L = σAT⁴ and b = L/4πd² for real stars, and make two different stars look equally bright.">
+  <link rel="canonical" href="https://physics.silkstone.xyz/animations/apparent-brightness.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr Silkstone's Physics">
+  <meta property="og:title" content="IB Physics animation: apparent brightness and the inverse-square law · Mr Silkstone's Physics">
+  <meta property="og:description" content="An interactive animation for IB DP Physics B.1: drag a detector away from a star to see why apparent brightness falls as 1/d², work out L = σAT⁴ and b = L/4πd² for real stars, and make two different stars look equally bright.">
+  <meta property="og:url" content="https://physics.silkstone.xyz/animations/apparent-brightness.html">
+  <meta property="og:image" content="https://physics.silkstone.xyz/images/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/apparent-brightness.css">
+  <script defer src="../js/site.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"></script>
+  <script defer src="../js/apparent-brightness.js"></script>
+</head>
+<body data-root="../" data-section="resources">
+  <header id="site-header"></header>
+  <main class="ab">
+    <p class="crumbs"><a href="index.html">Animations</a> › Apparent brightness</p>
+    <h1>Apparent brightness and the inverse-square law</h1>
+    <p class="lead">A star sends out its power in every direction. The further away you are, the larger the sphere that power is spread over, so each square metre of a telescope receives less. Drag the detector to see it happen. <a class="tag" href="../themes/b1.html#luminosity">B.1 Thermal energy transfers</a></p>
+
+    <figure class="ab-stage">
+      <div>
+        <canvas id="ab-main" role="img" aria-label="Interactive animation: light spreads out from a star in growing spheres and reaches a detector that can be dragged further away. The detector's reading falls as one over the distance squared. The parts are described in words below."></canvas>
+        <p class="ab-cap" id="ab-cap"></p>
+      </div>
+      <div class="ab-side">
+        <div class="ab-seg" role="group" aria-label="View">
+          <button type="button" id="ab-mShells" aria-pressed="true">Spreading spheres</button>
+          <button type="button" id="ab-mGrid" aria-pressed="false">Inverse-square grid</button>
+        </div>
+        <button type="button" id="ab-play" aria-pressed="false">Pause</button>
+        <label for="ab-dist">Detector distance <output id="ab-dOut">1.00 d₀</output></label>
+        <input type="range" id="ab-dist" min="1" max="4" step="0.01" value="1">
+        <div class="ab-read">
+          <div><span>Area of the sphere the light has spread over, 4πd²</span><b id="ab-aOut">1.00 × A₀</b></div>
+          <div><span>Apparent brightness at the detector, b</span><b id="ab-bOut">1.000 × b₀</b><div class="ab-meter"><i id="ab-bBar"></i></div></div>
+        </div>
+        <p class="ab-say" id="ab-say"></p>
+      </div>
+    </figure>
+
+    <h2 id="calculator">From a star's size and temperature to what we measure on Earth</h2>
+    <p>Pick a star or set your own values. The values for real stars are approximate.</p>
+    <div class="ab-presets" id="ab-presets"></div>
+    <div class="ab-calc">
+      <div>
+        <label for="ab-rS">Radius, R <output id="ab-rO"></output></label>
+        <input type="range" id="ab-rS" min="0" max="1000" step="1">
+        <label for="ab-tS">Surface temperature, T <output id="ab-tO"></output></label>
+        <input type="range" id="ab-tS" min="2500" max="40000" step="10">
+        <label for="ab-dS">Distance from Earth, d <output id="ab-dO"></output></label>
+        <input type="range" id="ab-dS" min="0" max="1000" step="1">
+      </div>
+      <div class="ab-work">
+        <div><div class="ab-discbox"><div class="ab-disc" id="ab-disc"></div></div><p class="ab-note">Colour from temperature. Size not to scale.</p></div>
+        <div>
+          <div class="ab-eq">Luminosity: L = σAT⁴ = σ(4πR²)T⁴</div>
+          <p class="ab-note" id="ab-lSub"></p>
+          <p class="ab-res" id="ab-lRes"></p>
+          <div class="ab-eq">Apparent brightness: b = L / 4πd²</div>
+          <p class="ab-note" id="ab-bSub"></p>
+          <p class="ab-res" id="ab-bRes"></p>
+          <p class="ab-note" id="ab-cmp"></p>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="two-stars">Two stars, same brightness?</h2>
+    <p>Apparent brightness depends on both luminosity and distance. A powerful star far away can look the same as a weak star close by.</p>
+    <div class="ab-two">
+      <div class="ab-card">
+        <h3>Star A</h3>
+        <label for="ab-aL">Luminosity <output id="ab-aLo"></output></label>
+        <input type="range" id="ab-aL" min="0" max="1000" step="1">
+        <label for="ab-aD">Distance <output id="ab-aDo"></output></label>
+        <input type="range" id="ab-aD" min="0" max="1000" step="1">
+        <p class="ab-res" id="ab-aB"></p>
+      </div>
+      <div>
+        <canvas id="ab-sky" class="ab-sky" role="img" aria-label="The two stars as they would look in the night sky. The verdict below says which looks brighter."></canvas>
+        <p class="ab-verdict" id="ab-verdict"></p>
+      </div>
+      <div class="ab-card">
+        <h3>Star B</h3>
+        <label for="ab-bL">Luminosity <output id="ab-bLo"></output></label>
+        <input type="range" id="ab-bL" min="0" max="1000" step="1">
+        <label for="ab-bD">Distance <output id="ab-bDo"></output></label>
+        <input type="range" id="ab-bD" min="0" max="1000" step="1">
+        <p class="ab-res" id="ab-bB"></p>
+      </div>
+    </div>
+    <div class="ab-row"><button type="button" id="ab-match">Move star B so it looks as bright as star A</button><span id="ab-mNote"></span></div>
+
+    <section class="anim-shows">
+      <h2 id="shows">What the animation shows</h2>
+      <ol>
+        <li><strong>Spreading spheres.</strong> Each ring is the same pulse of energy leaving the star. As it travels outwards, the energy is shared over a sphere of area $4\pi d^2$, so the ring fades in proportion to $\dfrac{1}{d^2}$. The dashed circles mark $d_0$, $2d_0$, $3d_0$ and $4d_0$, where the area is 1, 4, 9 and 16 times as big.</li>
+        <li><strong>The detector.</strong> Drag it (or use the slider) from $d_0$ out to $4d_0$. A detector of fixed area $a$ catches the fraction $\dfrac{a}{4\pi d^2}$ of the star's power, so its reading, the apparent brightness, falls to $\frac{1}{4}$ at $2d_0$, $\frac{1}{9}$ at $3d_0$ and $\frac{1}{16}$ at $4d_0$.</li>
+        <li><strong>The inverse-square grid.</strong> The light that passes through one square at $d_0$ covers 4 equal squares at $2d_0$, 9 at $3d_0$ and 16 at $4d_0$, because each side of the patch grows in proportion to $d$. The dots thin out in the same way, and a detector the size of one square catches $\dfrac{1}{d^2}$ as much light.</li>
+        <li><strong>The calculator.</strong> Choose a star, or set its radius, temperature and distance. The page works out $L = \sigma (4\pi R^2) T^4$ and then $b = \dfrac{L}{4\pi d^2}$, showing the numbers substituted at each step.</li>
+        <li><strong>Two stars.</strong> Set the luminosity and distance of two stars and see how they compare in the sky. The button moves star B to the distance where it looks exactly as bright as star A: $d_B = d_A\sqrt{\dfrac{L_B}{L_A}}$.</li>
+      </ol>
+      <p><strong>Where the numbers come from.</strong> The constants are the data booklet's: $\sigma = 5.67 \times 10^{-8}\ \text{W m}^{-2}\,\text{K}^{-4}$, $R_\odot = 6.96 \times 10^8$ m, $L_\odot = 3.83 \times 10^{26}$ W, 1 AU $= 1.50 \times 10^{11}$ m and 1 ly $= 9.46 \times 10^{15}$ m. The radii, temperatures and distances of the real stars are rounded published values (Betelgeuse's vary the most). The Sun's surface temperature is taken as 5800 K, as in the notes, so its luminosity comes out as $1.02\,L_\odot$ and its apparent brightness at Earth as about $1.38 \times 10^3\ \text{W m}^{-2}$, close to the measured $1.36 \times 10^3\ \text{W m}^{-2}$. In the two-star part, the stars' size and brightness in the sky are drawn from their calculated apparent brightness on a logarithmic scale, as the eye sees it. The pictures are not to scale. The page assumes that each star radiates equally in all directions and that nothing between the star and the observer absorbs or scatters the light.</p>
+      <p>Read more in <a href="../themes/b1.html#luminosity">B.1 section 10: luminosity, intensity and apparent brightness</a>.</p>
+    </section>
+
+    <h2 id="checks">Check your understanding</h2>
+    <details class="check">
+      <summary>Star X is 3 times further away than star Y and has 9 times the luminosity. Which looks brighter?</summary>
+      <p>They look equally bright. $b \propto \dfrac{L}{d^2}$, and $\dfrac{9}{3^2} = 1$.</p>
+    </details>
+    <details class="check">
+      <summary>The Sun's apparent brightness at Earth is about 1.36 kW m⁻². Estimate it at Mars, 1.52 AU from the Sun.</summary>
+      <p>$b \propto \dfrac{1}{d^2}$, so $b = \dfrac{1360}{1.52^2} \approx 590\ \text{W m}^{-2}$.</p>
+    </details>
+    <details class="check">
+      <summary>Two stars have the same surface temperature, but star P has twice the radius of star Q. Both are the same distance away. Compare their apparent brightness.</summary>
+      <p>$L \propto R^2T^4$, so P has 4 times the luminosity of Q. At the same distance, P looks 4 times as bright.</p>
+    </details>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>
