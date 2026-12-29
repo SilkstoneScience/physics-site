@@ -3,7 +3,9 @@
 // (thinkingVideo) or as a challenge's answer (revealVideo), and the source pages named in photo credits.
 // YouTube videos are checked with YouTube's oEmbed lookup, which reports removed and private videos.
 // The run fails (and GitHub emails the teacher) only for a definite "not found" or "gone"; a site that is busy,
-// slow or blocks automatic visitors is reported as a warning, so there are no false alarms.
+// slow or blocks automatic visitors is reported as a warning. A "not found" link is tried twice more, a minute apart,
+// before it counts as broken, because sites sometimes give that answer by mistake for a short time.
+// Each broken link is also printed as a GitHub "::error" line, so its name shows on the run's page without the log.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -72,6 +74,16 @@ for (const [url, where] of links) {
   console.log(`${{ ok: '✓', warn: '!', broken: '✗' }[res.status]} ${url}  ${res.note}`);
   await pause(1000);
 }
+// A "not found" can be a short-lived mistake at the site's end, so try those again before failing the run
+for (let attempt = 1; attempt <= 2 && results.some((r) => r.status === 'broken'); attempt++) {
+  console.log(`\nTrying the "not found" links again in a minute (${attempt} of 2)`);
+  await pause(60000);
+  for (const r of results.filter((x) => x.status === 'broken')) {
+    Object.assign(r, await check(r.url));
+    console.log(`${{ ok: '✓', warn: '!', broken: '✗' }[r.status]} ${r.url}  ${r.note}`);
+    await pause(1000);
+  }
+}
 const broken = results.filter((r) => r.status === 'broken');
 const warns = results.filter((r) => r.status === 'warn');
 const summary = [
@@ -81,5 +93,9 @@ const summary = [
   ...(warns.length ? ['', '### Warnings (check by hand if they keep appearing)', ...warns.map((r) => `- ${r.url}: ${r.note}. Used in: ${r.where.join('; ')}`)] : []),
 ].join('\n');
 console.log('\n' + summary);
+if (process.env.GITHUB_ACTIONS) {
+  const esc = (t) => t.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  for (const r of broken) console.log(`::error title=Broken link::${esc(`${r.url}: ${r.note}. Used in: ${r.where.join('; ')}`)}`);
+}
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 process.exit(broken.length ? 1 : 0);
