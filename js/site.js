@@ -85,7 +85,7 @@ window.DATA_BOOKLET_2028_URL = 'https://drive.google.com/file/d/1qBKKdonH8niolrC
 // Used by the main menu (Exams) and the two cards on the Resources page (data-exam-booklet="2025" / "2028").
 window.EXAM_BOOKLETS = {
   '2025': 'https://drive.google.com/file/d/1JAMZvLZ6jOCbfV-qsI-xjOiwIaSBrtVc/view',
-  '2028': 'https://drive.google.com/file/d/1UMJv_T_bHSSDJqFKM_dzzD-zZcUjCZU2/view',
+  '2028': 'https://drive.google.com/file/d/1SBA-hKsf5pci06hpLMzFkdgo0ddntw6b/view',
 };
 
 // Data-booklet equations for each topic, shown in the "Σ Equations" panel.

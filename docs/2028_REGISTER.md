@@ -149,7 +149,7 @@ Do it as one piece of work, in a worktree, and check each step in the preview.
   - line 82: window.DATA_BOOKLET_2028_URL = 'https://drive.google.com/file/d/1qBKKdonH8niolrCUezJUjftQBiIURMZ3/view';
   - line 84: …a booklet on Google Drive (school accounts only): 2025 for exams 2025–2027, 2028 for exams from 2028.
   - line 85: … and the two cards on the Resources page (data-exam-booklet="2025" / "2028").
-  - line 88: '2028': 'https://drive.google.com/file/d/1UMJv_T_bHSSDJqFKM_dzzD-zZcUjCZU2/view',
+  - line 88: '2028': 'https://drive.google.com/file/d/1SBA-hKsf5pci06hpLMzFkdgo0ddntw6b/view',
   - line 92: …rom the 2025 IB Physics data booklet (same symbols), updated from the 2028 data booklet (first exams 2028);
   - line 94: // Each equation is [label, TeX, HL?, '2028'?]: a third item 'true' marks it HL only; a fourth item '2028' marks it as new
   - line 95: // in the 2028 data booklet (shown with a "New for 2028" tag). An equation the booklet merely rewrote is simply updated, with no tag.
@@ -271,7 +271,7 @@ Do it as one piece of work, in a worktree, and check each step in the preview.
   - line 268: the box drawn round a "New for 2028" block (class new2028)
   - line 269: New for 2028 From the 2028 exams, all four are printed in the data booklet, so every exam uses the same definitions. The booklet writes them in words:
 - `think/concepts.json` (1)
-  - line 1350: …\"intensity ∝ amplitude²\" in so many words; the guide for exams from 2028 does.) Cover one slit and the amplitude at the centre drops from $2A$ to $A$, so the intensity …
+  - line 1377: …\"intensity ∝ amplitude²\" in so many words; the guide for exams from 2028 does.) Cover one slit and the amplitude at the centre drops from $2A$ to $A$, so the intensity …
 - `universe/css/universe.css` (2)
   - line 4: …; --warm: #ffd9a0; --hl: #ffb86b; --good: #8fe3b0; --bad: #ff9a8f; --v2028: #c9a6ff;
   - line 27: .tag.y2028 { color: var(--v2028); }
