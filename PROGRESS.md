@@ -8,7 +8,7 @@ This file is not published on the website (see `_config.yml`).
 - A.2 Forces and momentum: notes, 22 Paper 1A and 2 Paper 2.
 - A.3 Work, energy and power: notes, 20 Paper 1A and 2 Paper 2.
 - A.4 Rigid body mechanics (HL only): notes, 12 Paper 1A and 2 Paper 2, all HL.
-- A.5 Galilean and special relativity (HL only): notes, 12 Paper 1A and 2 Paper 2, all HL.
+- A.5 Galilean and special relativity (HL only): notes, 16 Paper 1A and 2 Paper 2, all HL.
 - B.1 Thermal energy transfers (no HL content): notes, 14 Paper 1A and 2 Paper 2.
 - B.2 Greenhouse effect: notes, 12 Paper 1A and 2 Paper 2.
 - B.3 Gas laws: notes, 14 Paper 1A and 2 Paper 2, plus the earlier sample B3-001.
@@ -28,6 +28,12 @@ This file is not published on the website (see `_config.yml`).
 - E.3 Radioactive decay (with HL part): notes, 18 Paper 1A and 3 Paper 2, 7 of them HL.
 - E.4 Fission (no HL content): notes, 11 Paper 1A and 2 Paper 2.
 - E.5 Fusion and stars (no HL content): notes, 13 Paper 1A and 2 Paper 2.
+
+## Space-time diagrams review (31 December 2026)
+- A.5 notes, sections 7, 8, 10, 11 and 13: same time / same place lines, gradients v/c and c/v, "happens" compared with "is seen", and three new worked examples (the order of events, speed from simultaneous events, happens first or seen first). The similar-triangles method is left out on purpose (teacher's decision).
+- Three new Paper 1A questions with diagrams: A5-016, A5-017, A5-018. EX-A5-02 now says "In the platform's frame".
+- Every Google Drive link was tested. One was dead, the clean 2028 data booklet, and it now has the teacher's new link.
+- To decide: whether the A.5 revision sheet and lesson slides (`teachers/a5.json`, `teachers/slides/a5.json`) should get matching changes. The revision sheet's "x′ axis tilted downwards" point is only true for motion in the +x direction.
 
 ## Resources page
 - Lesson slides (October 2026): the Resources page keeps its tiles; each theme tile opens a slides page (resources/a.html … e.html) with that theme's Teacher decks from Drive (33 in all), each with a click-to-load viewer and an Open in Google Drive link (school accounts only). Each topic page has a Lesson slides button beside its guiding questions; the home page has a Resources card.

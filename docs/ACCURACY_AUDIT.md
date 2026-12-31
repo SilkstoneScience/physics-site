@@ -154,3 +154,11 @@ The AA guide's text is now in the reference cache as `Maths AA Guide.txt` (extra
 **Decisions (keep following these):** EX-A5-01 says "lifetime" throughout, as the A.5 page does; EX-B2-01 card 3 carries the "more gas absorbs and re-emits more infrared" link; EX-B1-02 states the equal-mass assumption; EX-D4-01 card 4 includes the counter-case (if the current attracted the magnet, energy would appear from nothing).
 
 **Paper 2 (15 November 2026, same audit):** B4-P02 and D3-P02 (new) and B5-P01, C4-P01 and LQ-H02 (new show-that values) audited with their diagrams: no physics errors. Fixed with the teacher's agreement and approved again the same day: LQ-H02 (b) efficiency shown as 0.735; B5-P01 (e) alarm threshold given as "its value at 0 °C" (the new 6.13 V is above the old 6.1 V threshold); D3-P02 (d) feedback covers both routes to 2.56 × 10⁻³ T. The unused `questions/diagrams/p2-b4-cycle.svg` (only the withdrawn B4-P01 used it) was deleted.
+
+## Audit 2026-12 (31 December 2026): A.5 space-time diagrams and simultaneity
+
+**Covered:** how the site teaches space-time diagrams and simultaneity in A.5: the topic page, the related questions and Explanation builder item, and the animation page's text. One reviewer read it without knowing which gaps the teacher suspected; after the changes, a second reviewer who had not written them recalculated every number, coordinate, gradient and event order in the new content.
+
+**Result:** no wrong physics in the new questions or diagrams. Fixed on the page: the $x'$ axis tilts upwards only for motion in the $+x$ direction; each twin "measures" (not "sees") the other's clock running slow; EX-A5-02 now names the platform's frame. The second reviewer's two corrections were made: the midpoint passenger paragraph (section 10) and the explanation of A5-018.
+
+**Decisions (keep following these):** the similar-triangles method is left out, because multiplying by γ is enough. "Happens" is used for an event's time in a frame and "is seen" for when its light arrives.
