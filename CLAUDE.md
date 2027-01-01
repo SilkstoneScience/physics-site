@@ -81,6 +81,15 @@ This folder (`physics-site`) is a static website for IB DP Physics students, hos
 - Images in the teacher's own lesson presentations may be reused. If a diagram would be clearer redrawn as SVG, redraw it. Otherwise reuse the original image.
   - Some presentation images may themselves come from textbooks or IB papers (for example, they show a publisher's figure number, watermark or IB exam layout). Don't reuse those. Redraw them in your own style or ask the user.
 - **Creative Commons and public-domain photos** (e.g. from Wikimedia Commons) may be used to show real experiments and events. Check the licence and author on the file's Commons page (via the API's `extmetadata`, or the page's `Author` field), and use only CC BY, CC BY-SA, CC0 or public-domain files (never "NC" or "ND"). Put the photo in a `figure.diagram` with `<img class="photo">`, alt text, and a caption ending in `<span class="credit">Photo: Author, <a>Wikimedia Commons</a> (file page), <a>licence</a> (licence page). Resized.</span>`. Add the same credit to the "Image credits" list on `about.html`. Cloud sessions: `thumb.wikimedia.org` is blocked, so download thumbnails from `upload.wikimedia.org/wikipedia/commons/thumb/…/1280px-…`, and go slowly (a few seconds between requests) to avoid rate limits.
+- **AI-generated pictures** (teacher's decisions, 1 January 2027, replacing the November 2026 ban). This means pictures made by an **image generator**. Diagrams and graphs that Claude writes as SVG code, with calculated positions and curves, are not "AI pictures" here: they are the normal way to draw physics on this site.
+  - **Sets up a situation** (everything needed is in the text, e.g. the ball above the floor in "The bouncing ball", CC-C1-01), sets a mood or decorates: an AI picture is allowed.
+  - **Holds information students need to solve the problem:** SVG is preferred; an AI picture only if the teacher has checked that it shows that information correctly.
+  - **Explains a physics concept or system** (graphs, diagrams, illustrations of how something works): never an image generator. It must be scientifically accurate, so use a calculated SVG or a real photo.
+  - A picture beside an explanation that only shows the real thing (e.g. a spinning skater, no arrows or labels) may be AI, but look for an openly licensed real photo first.
+  - **The teacher checks every AI picture**, decoration included, before it is published: show it in the preview and wait for a yes.
+  - Labels, numbers and arrows are never made by the image generator: draw them on top as SVG.
+  - List each one as AI-generated under "Image credits" on `about.html`; no label is needed under the picture.
+  - Still not allowed: the diagram maker's equipment and the famous scientists' portraits.
 - Compress every image before adding it: at most 1200 px wide, JPEG or WebP at about 80% quality, ideally under 200 KB. Save images in `images/<topic>/`, for example `images/a1/`.
 - Student work (for example from `EE/20xx-20xx`, `IA/Student Work`) may be used on the site. If a piece contains student names (in the text, headers, file names, cover pages or metadata), **don't publish it yet**: tell the user exactly where the names appear, and the user will remove them first. Never publish CSP group lists.
 
@@ -195,7 +204,7 @@ Agreed with the teacher in November 2026; plan and history in `docs/THINK_DEEPER
 - **Captions must be honest about scale** (e.g. the fly is not drawn to scale).
 - **No `id`s or `<defs>` in diagram files**: each picture appears twice on a page (tile and full size), so ids would clash. Arrowheads use the page's markers `#ah1`, `#ah2`, `#ah3`.
 - Calculate exact curves with a script (as for topic pages). Check every picture **full size, as a tile, at 375 px and in dark mode**.
-- **No AI-generated images** (teacher's decision). Our own SVGs, the teacher's lesson images, and openly licensed photos (credited under the picture and on the About page) are fine.
+- Our own SVGs, the teacher's lesson images, and openly licensed photos (credited under the picture and on the About page) are fine. AI-generated pictures may set up the situation, after the teacher's check, but never explain the physics, so not in a `revealFigure` that explains the answer (see "AI-generated pictures" under Copyright rules). The checker still asks for a `credit` on every `img` figure, which would print under the picture, so change that check when the first AI picture is added.
 
 **Review and publishing**
 - New batches get an **independent review** (fresh reviewers check the physics, the wording, and that nothing gives the answer away, as was done for the worked-example hints), then the **teacher's check in the preview** before anything is pushed.

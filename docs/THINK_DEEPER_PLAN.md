@@ -31,7 +31,7 @@ Kept separate from the question bank (that stays exam-style).
 
 ### Concept challenge
 1. Title and topic tag (HL tag if needed).
-2. Picture: our own SVG diagram, a Wikimedia Commons (CC BY / BY-SA / CC0 / public domain) photo, or an image from the teacher's own lessons or photos. **No AI-generated images.**
+2. Picture: our own SVG diagram, a Wikimedia Commons (CC BY / BY-SA / CC0 / public domain) photo, or an image from the teacher's own lessons or photos. AI-generated pictures may set up a situation, after the teacher's check, but never explain the physics (changed January 2027; see CLAUDE.md).
 3. The situation and question.
 4. Either four options (multiple choice) or "Make your prediction, then reveal" (open).
 5. **Reveal**: the answer and explanation, including a "Clearing misconceptions" part (the teacher's name for it) on why the tempting wrong answer is wrong.

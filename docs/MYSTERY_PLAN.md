@@ -129,7 +129,7 @@ rooms are his office and the workshop, and Lena had already been seen downstairs
 - `mystery.html?case=meteorite`: one page that plays any case; code in `js/mystery.js`, styles in `css/mystery.css`.
 - One data file per case: `mysteries/meteorite.json` (story, suspects, evidence, clues with typed answers, model
   notes, accusation checklist). A new case later means writing a new data file, not new code.
-- Pictures: our own SVGs (floor plan, the camera frames, the kettle label, the phone spec sheet). No AI images.
+- Pictures: our own SVGs (floor plan, the camera frames, the kettle label, the phone spec sheet). AI-generated pictures may set up a situation, after the teacher's check, but never explain the physics (changed January 2027; see CLAUDE.md).
 - Progress saved only in that browser, like the escape room.
 - **A Games page** (`games.html`) holding the escape room and the mysteries, with **one** home-page card
   ("Play: review games") in place of the separate escape-room card.

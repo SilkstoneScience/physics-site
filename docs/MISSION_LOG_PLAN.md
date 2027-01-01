@@ -101,7 +101,7 @@ Every ending ends with a topic list of what to revise, linked to the notes.
 
 ## Coverage and later stages
 - **SL topics used:** A.1, A.2, A.3, B.1, B.5, C.2, D.1, D.2, D.3, E.3, E.4. Each was checked in the guide. The HL parts use D.1 and E.3 HL content.
-- **Build (stages 2–4):** `mission.html?mission=europa`, `js/mission.js`, `missions/europa.json`, styles and number marking reused from the mysteries, our own SVGs (no AI images), new checker rules, a new card on `games.html`. No new libraries.
+- **Build (stages 2–4):** `mission.html?mission=europa`, `js/mission.js`, `missions/europa.json`, styles and number marking reused from the mysteries, our own SVGs (since January 2027 AI-generated pictures may set up a situation, after the teacher's check; see CLAUDE.md), new checker rules, a new card on `games.html`. No new libraries.
 - **Stage 2:** the game page and Chapter 1 (decisions 1–3, one detour, one log) for you to play. **Stage 3:** the rest. **Stage 4:** independent review of the physics and branches, phone and dark-mode tests, teacher notes, publishing.
 
 ## Progress (12 November 2026)
