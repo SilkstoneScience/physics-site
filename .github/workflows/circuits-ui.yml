@@ -26,7 +26,9 @@ on:
   workflow_dispatch:
 jobs:
   interface:
-    runs-on: ubuntu-latest
+    # A fixed version, not ubuntu-latest: GitHub moved that to 26.04 in autumn 2026, and Playwright 1.49 couldn't install its
+    # browsers there. To move to a newer one, first check that the Playwright version below supports it.
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -34,7 +36,7 @@ jobs:
         with:
           node-version: 24
       - name: Install Playwright (only for this check)
-        run: npm install --no-save --no-audit --no-fund --prefix tools/circuits/.pw playwright@1.49.1
+        run: npm install --no-save --no-audit --no-fund --prefix tools/circuits/.pw playwright@1.66.1
       - name: Install the browsers
         run: tools/circuits/.pw/node_modules/.bin/playwright install --with-deps chromium webkit
       - name: Serve the site and run the interface tests
