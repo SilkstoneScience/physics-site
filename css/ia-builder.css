@@ -275,6 +275,7 @@ body.iab-page { --keyboard-zindex: 1100; }   /* MathLive's on-screen keyboard sh
 .iab-eqgroup-h { width: 5.2rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .iab-eqbtn { min-width: 38px; min-height: 36px; padding: 2px 8px; font: inherit; font-size: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
 .iab-eqbtn:hover, .iab-eqbtn:focus { border-color: var(--accent); color: var(--accent); }
+.iab-eqbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .iab-eqdisplay { display: flex; flex-wrap: wrap; gap: 4px 18px; border: 0; padding: 0; margin: 10px 0 0; }
 .iab-eqdisplay legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
 .iab-eqdisplay label { display: inline-flex; align-items: center; gap: 6px; }
