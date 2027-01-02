@@ -475,7 +475,7 @@ window.glueUnits = (function () {
 
   return function glueUnits(rootEl) {
     if (!rootEl) return;
-    const skip = 'script, style, textarea, code, pre, svg, mjx-container, .MathJax';
+    const skip = 'script, style, textarea, .answer-box, code, pre, svg, mjx-container, .MathJax';
     const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
       acceptNode: (n) => (/\d/.test(n.nodeValue) && !n.parentElement.closest(skip) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
     });

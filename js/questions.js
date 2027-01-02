@@ -308,7 +308,7 @@
   function onKey(e) {
     if (!oneAtATime() || e.altKey || e.ctrlKey || e.metaKey) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
-    if (document.activeElement.closest && document.activeElement.closest('.plot')) return; // the arrow keys move the graph's cursor
+    if (document.activeElement.closest && document.activeElement.closest('.plot, .answer-box, .iab-eqpanel')) return; // there the arrow keys move the cursor
     if (e.key === 'ArrowRight') goTo(current + 1);
     if (e.key === 'ArrowLeft') goTo(current - 1);
   }
@@ -480,7 +480,7 @@
              ${hasData(q) ? `<a class="data-link" href="#data-${q.id}">↑ Data</a>` : ''}</p>
           ${pt.figure && !plotsOnOwnFigure(pt) ? msFigureHtml(q, pt.figure) : ''}
           ${canPlot(pt) ? plotHtml(pt, s) : ''}
-          ${canPlot(pt) && wholePlot(pt) ? '' : pt.numeric ? numericHtml(pt, s) : `<textarea rows="3" aria-label="Your answer to part (${pt.label})" placeholder="Write your answer here, then check the mark scheme.">${escapeHtml(s.answer || '')}</textarea>`}
+          ${canPlot(pt) && wholePlot(pt) ? '' : pt.numeric ? numericHtml(pt, s) : '<div data-written></div>'}
           ${s.revealed ? `
             <div class="markscheme">
               <strong>Mark scheme</strong>
@@ -515,10 +515,17 @@
       const label = partEl.dataset.part;
       const pt = q.parts.find((x) => x.label === label);
       // Save typed answers as the student writes (no redraw, so typing isn't interrupted).
-      const box = partEl.querySelector('textarea, input');
+      const box = partEl.querySelector('input');
       if (box) box.addEventListener('input', (e) => {
         partState(q, label).answer = e.target.value;
         saveProgress();
+      });
+      // A written answer: text, with equations the student can click in (js/answer-box.js)
+      const written = partEl.querySelector('[data-written]');
+      if (written) window.AnswerBox.mount(written, (saved[label] || {}).answer, {
+        label: `Your answer to part (${label})`,
+        placeholder: 'Write your answer here, then check the mark scheme.',
+        onChange: (text) => { partState(q, label).answer = text; saveProgress(); },
       });
       if (canPlot(pt)) {
         // The graph saves itself after every change (no redraw); old feedback is removed, as it no longer applies.
@@ -595,7 +602,7 @@
     area.querySelector('[data-action="clear"]').addEventListener('click', () => {
       delete progress[q.id];
       saveProgress();
-      focusIn(refreshCard(q, card), 'textarea, input');
+      focusIn(refreshCard(q, card), '.answer-box, input');
     });
     wireNextButtons(area);
   }

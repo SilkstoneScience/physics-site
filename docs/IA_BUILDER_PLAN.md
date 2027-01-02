@@ -385,7 +385,7 @@ Later (once the graphing tool exists): "Import from the graph maker" in a graph 
 ## 7. The equation editor library (approved by the teacher, 15 November 2026)
 
 - **MathLive**, version **0.111.4** (released 31 October 2026), by Arno Gourdol and contributors. Licence: **MIT** (free to use, including on a public site; the licence notice stays inside the file).
-- Loaded from `https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js` (the same CDN as MathJax), **only on the IA builder page**.
+- Loaded from `https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js` (the same CDN as MathJax), on the IA builder page and, since January 2027 (teacher's decision), in the question bank's written answers. Both use the one editor in `js/equation-editor.js`.
 - Size: the script is 848 KB (about 230 KB to download, as it's compressed on the way), plus its maths fonts (20 small files, 260 KB in all), loaded the first time an equation is shown, then cached by the browser.
 - It gives a visual editor with a click-to-build on-screen keyboard (fractions, roots, powers, Greek letters, ±, ×…), works with mouse, touch and keyboard, and produces LaTeX, which `js/omml.js` turns into Word equations.
 - Not needed: its sound files (switched off), its "compute engine" (not loaded).
@@ -421,4 +421,4 @@ Each stage is shown to the teacher in the preview (also at 375 px and in dark mo
 5. **Word count:** figure and table captions are left out. (Evaluation table: counted unless the teacher says otherwise; see section 4.)
 6. **Research question placement:** the student chooses: its own section before or after the background, or inside the background with no heading of its own (section 2).
 7. **Citations:** a Cite button with numbered citations (section 3).
-8. **MathLive 0.111.4:** approved, on the IA builder page only.
+8. **MathLive 0.111.4:** approved, on the IA builder page only (extended to the question bank in January 2027).
